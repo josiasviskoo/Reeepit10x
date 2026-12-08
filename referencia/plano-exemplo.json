@@ -1,0 +1,22 @@
+{
+  "niveis": [1, 2, 3],
+  "n": 10,
+  "perfil": "anuncio",
+  "texto_queimado": false,
+  "semente": 7,
+  "duracao_gancho": 3.0,
+  "cor_destaque": "#FFD400",
+  "preset": "veryfast",
+  "variantes": [
+    {"angulo": "pergunta",        "gancho": "Você sabe quanto ganha um *perito*?",        "contexto": "Para engenheiros",          "legenda_post": "Texto do anúncio da V01"},
+    {"angulo": "número",          "gancho": "Até *R$ 3 mil* por laudo",                    "abertura": [8.80, 14.14],               "legenda_post": "…"},
+    {"angulo": "objeção",         "gancho": "Não é mais um curso milagroso",               "legenda_post": "…"},
+    {"angulo": "público",         "gancho": "Engenheiro, isso é pra você",                 "contexto": "Engenheiros e arquitetos",  "legenda_post": "…"},
+    {"angulo": "curiosidade",     "gancho": "A profissão que *ninguém te contou*",         "legenda_post": "…"},
+    {"angulo": "contraintuitivo", "gancho": "Ganhar por laudo, *não por hora*",            "contexto": "Para quem quer renda extra", "legenda_post": "…"},
+    {"angulo": "versão curta",    "gancho": "Perito ganha *por laudo*",                    "fim": 18.72,                            "legenda_post": "…"},
+    {"angulo": "dor",             "gancho": "Cansado de trocar hora por dinheiro?",        "legenda_post": "…"},
+    {"angulo": "resultado",       "gancho": "Uma nova carreira com *1 formação*",          "legenda_post": "…"},
+    {"angulo": "urgência",        "gancho": "Antes de comprar qualquer curso, *veja isso*", "legenda_post": "…"}
+  ]
+}

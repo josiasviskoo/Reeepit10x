@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guia da skill variantes</title>
+<meta name="claude:search" content="Guia explicativo da skill variantes para o Claude Code: transforma um vídeo vertical, enviado como arquivo ou link do Google Drive, em dez versões para teste de criativos em anúncios ou Reels. Mostra os três níveis de variação com uma prévia interativa de celular, o passo a passo de uso, o arquivo de plano, o que sai no relatório e como montar o teste na campanha. Parece um manual de produto com faixas amarelas e um simulador de variantes.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* VOICE everyday manual: claro, direto, para quem faz anúncio e não quer ler código
+   IDEA a folha de contato de um editor: um vídeo vira uma tira de dez quadros, cada um com seu gancho
+   PICTURE no topo, o vídeo original se abrindo em dez celulares; abaixo, um simulador de variante que reage aos níveis
+   COLOUR branco/carvão, amarelo de destaque #FFD400 (a mesma cor do gancho da skill), laranja para nível 2, cinza-azulado para nível 1
+   TYPE Plus Jakarta Sans (a fonte dos ganchos) + JetBrains Mono para comandos
+   LAYOUT faixa amarela com título e a tira de celulares; seções em largura total com texto ao lado do desenho; no celular, tudo empilha */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121212);--ink:light-dark(#111111,#f1f1f1);--mut:light-dark(#5a5a5a,#a8a8a8);--line:light-dark(#e3e3e0,#2c2c2c);--panel:light-dark(#f5f5f2,#1b1b1b);--y:#FFD400;--l1:light-dark(#5f7591,#9fb4cf);--l2:#ff7a1a;--l3:#FFD400;--red:light-dark(#c81e2d,#ff5a67)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(32px,5vw,72px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+h1,h2,h3{line-height:1.08;letter-spacing:-.02em;text-wrap:balance;margin:0}
+h1{font-size:clamp(34px,5vw,52px);font-weight:800;margin-bottom:16px}
+h2{font-size:clamp(28px,3.4vw,40px);font-weight:800;margin-bottom:14px}
+h3{font-size:20px;font-weight:700;margin-bottom:6px}
+p{margin:0 0 12px;max-width:68ch}
+.lead{font-size:18px;max-width:58ch}
+.mut{color:var(--mut)}
+.small{font-size:14px}
+code,pre{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:14px}
+code{background:var(--panel);border:1px solid var(--line);border-radius:5px;padding:1px 5px;overflow-wrap:anywhere}
+pre{background:#161616;color:#eaeaea;border-radius:10px;padding:16px 18px;margin:0;overflow-x:auto;line-height:1.55}
+pre code{background:none;border:0;padding:0;color:inherit}
+.code{position:relative;margin:10px 0 16px}
+.copy{position:absolute;top:8px;right:8px;background:#2b2b2b;color:#fff;border:1px solid #444;border-radius:6px;font:600 13px "Plus Jakarta Sans",sans-serif;padding:6px 10px;min-height:32px;cursor:pointer}
+.copy:focus-visible,button:focus-visible,input:focus-visible+span{outline:3px solid var(--l2);outline-offset:2px}
+.hero{background:var(--y);color:#111}
+.hero .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero p{color:#222}
+.hero .tag{display:inline-block;background:#111;color:var(--y);font-weight:700;font-size:14px;border-radius:999px;padding:4px 12px;margin-bottom:16px}
+.strip{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center}
+.src{width:clamp(96px,12vw,140px)}
+.arrow{font-size:28px;font-weight:800;text-align:center}
+.ten{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.mini{position:relative;aspect-ratio:9/16;border-radius:10px;overflow:hidden;background:#e9e6dc;border:3px solid #111;box-shadow:0 4px 0 #111}
+.mini svg{position:absolute;inset:0;width:100%;height:100%}
+.mini b{position:absolute;left:8%;right:8%;top:64%;height:9%;border-radius:4px}
+.mini i{position:absolute;left:24%;right:24%;top:76%;height:5%;border-radius:3px;background:#111;opacity:.8}
+.mini span{position:absolute;left:6px;top:4px;font:800 11px "Plus Jakarta Sans";color:#111;background:#fff;border-radius:4px;padding:0 4px}
+.nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav .in{display:flex;gap:4px;overflow-x:auto;padding:8px max(5vw,16px)}
+.nav a{flex:none;color:var(--ink);text-decoration:none;font-weight:600;font-size:14px;padding:8px 12px;border-radius:999px}
+.nav a:hover{background:var(--panel)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:20px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px}
+.lv{display:inline-flex;align-items:center;gap:6px;font-weight:800;font-size:14px;border-radius:999px;padding:3px 10px;color:#111}
+.lv1{background:var(--l1);color:#fff}.lv2{background:var(--l2)}.lv3{background:var(--l3)}
+.card ul{margin:8px 0 0;padding-left:18px}
+.card li{margin:3px 0}
+.alt{background:var(--panel)}
+.sim{display:grid;grid-template-columns:minmax(260px,340px) minmax(0,1fr);gap:clamp(24px,4vw,48px);align-items:start}
+.phone{position:relative;aspect-ratio:9/16;border-radius:26px;overflow:hidden;border:8px solid #111;background:#ddd9cf;box-shadow:0 12px 30px rgba(0,0,0,.18)}
+.phone .bg{position:absolute;inset:-10%;filter:blur(14px) brightness(.75);opacity:0;transition:opacity .3s}
+.phone.mold .bg{opacity:1}
+.layer{position:absolute;inset:0;transition:transform .35s,filter .35s,border-radius .35s;overflow:hidden}
+.layer svg,.bg svg{width:100%;height:100%;display:block}
+.flip,.zoom,.punchw{position:absolute;inset:0;transition:transform .35s}
+.punch .punchw{animation:pu 3.2s steps(1) infinite}
+@keyframes pu{0%{transform:scale(1)}50%{transform:scale(1.12)}}
+.grain::after{content:"";position:absolute;inset:0;opacity:.22;mix-blend-mode:multiply;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)'/%3E%3C/svg%3E")}
+.hook{position:absolute;left:7%;right:7%;top:63%;text-align:center;font-weight:800;font-size:clamp(14px,1.6vw,17px);line-height:1.25}
+.hook span{display:inline;padding:3px 8px;border-radius:6px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.st-branco span{background:#fff;color:#111}.st-branco em{color:#c81e2d}
+.st-preto span{background:#111;color:#fff}.st-preto em{color:var(--y)}
+.st-amarelo span{background:var(--y);color:#111}.st-amarelo em{color:#111;text-decoration:underline}
+.st-contorno span{color:#fff;-webkit-text-stroke:.6px #000;text-shadow:0 0 3px #000,0 0 3px #000}.st-contorno em{color:var(--y)}
+.hook em{font-style:normal}
+.ctx{position:absolute;left:0;right:0;top:79%;text-align:center}
+.ctx span{background:rgba(17,17,17,.85);color:#fff;font-size:12px;font-weight:700;border-radius:5px;padding:3px 8px}
+.bar{position:absolute;left:0;top:0;height:5px;background:var(--y);width:0;animation:br 6s linear infinite}
+@keyframes br{to{width:100%}}
+.safe{position:absolute;left:6%;right:6%;top:14%;bottom:35%;border:1.5px dashed rgba(255,0,0,.55);border-radius:4px;pointer-events:none;opacity:0;transition:opacity .2s}
+.showsafe .safe{opacity:1}
+.face{position:absolute;left:30%;right:30%;top:22%;height:31%;border:1.5px solid rgba(0,140,255,.8);border-radius:40%;opacity:0;transition:opacity .2s;pointer-events:none}
+.showsafe .face{opacity:1}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 16px}
+.chip{min-height:44px;min-width:56px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);border-radius:10px;font:800 15px "Plus Jakarta Sans";cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.tog{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}
+.tog label{display:flex;align-items:center;gap:8px;min-height:44px;padding:6px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);cursor:pointer;font-weight:600}
+.tog input{width:20px;height:20px;accent-color:#111}
+.list{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.list li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:start;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
+.list .off{opacity:.38}
+.badges{position:absolute;left:8px;right:8px;bottom:8px;display:flex;flex-wrap:wrap;gap:4px;justify-content:center}
+.badges span{background:rgba(255,255,255,.92);color:#111;font:700 11px "Plus Jakarta Sans";border-radius:4px;padding:1px 6px}
+.steps{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:14px}
+.steps>li{display:grid;grid-template-columns:56px minmax(0,1fr);gap:16px;padding:18px;border:1px solid var(--line);border-radius:14px;background:var(--bg)}
+.num{width:48px;height:48px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-weight:800;font-size:20px}
+.ask{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px}
+.ask div{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--panel);font-size:14px}
+.ask b{display:block;font-size:15px;margin-bottom:2px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:700;border-bottom:2px solid var(--ink)}
+td:first-child{white-space:nowrap}
+.scale{display:grid;grid-template-columns:4fr 6fr 10fr;border-radius:8px;overflow:hidden;margin:10px 0 6px;font-weight:700;font-size:14px}
+.scale div{padding:10px}
+.ticks{display:grid;grid-template-columns:4fr 6fr 10fr;font-size:13px}
+.funnel{display:grid;gap:8px;margin-top:12px}
+.funnel div{background:var(--ink);color:var(--bg);border-radius:8px;padding:10px 14px;font-weight:600}
+.funnel div:last-child{background:var(--y);color:#111}
+.warn{border-left:5px solid var(--l2);background:var(--panel);padding:14px 16px;border-radius:0 10px 10px 0;margin:16px 0}
+details{border:1px solid var(--line);border-radius:10px;padding:12px 16px;background:var(--bg);margin-bottom:10px}
+summary{font-weight:700;cursor:pointer;min-height:28px}
+details p{margin-top:8px}
+.tree{background:var(--panel);border:1px solid var(--line);color:var(--ink)}
+footer{border-top:1px solid var(--line)}
+@media(max-width:900px){.hero .in,.sim,.two{grid-template-columns:minmax(0,1fr)}.cards{grid-template-columns:minmax(0,1fr)}.phone{max-width:300px;margin:0 auto}}
+@media(max-width:600px){.ten{grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}.strip{grid-template-columns:minmax(0,1fr)}.src{display:none}.arrow{display:none}.ask{grid-template-columns:minmax(0,1fr)}.steps>li{grid-template-columns:minmax(0,1fr)}table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:8px;border:0;padding:3px 0;white-space:normal}.stack td::before{content:attr(data-l);font-weight:700}}
+@media(prefers-reduced-motion:reduce){.bar,.punch .punchw{animation:none}.bar{width:60%}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f1eee6"/><stop offset="1" stop-color="#d9d4c7"/></linearGradient>
+    <linearGradient id="jak" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2a3446"/><stop offset="1" stop-color="#1b2230"/></linearGradient>
+  </defs>
+  <symbol id="cena" viewBox="0 0 90 160" preserveAspectRatio="xMidYMid slice">
+    <rect width="90" height="160" fill="url(#wall)"/>
+    <rect x="62" y="18" width="20" height="44" rx="2" fill="#cfc8b6"/>
+    <path d="M8 160 C10 112 24 98 45 96 C66 98 80 112 82 160Z" fill="url(#jak)"/>
+    <path d="M36 97 L45 128 L54 97 Z" fill="#f4f4f4"/>
+    <rect x="39" y="80" width="12" height="18" rx="5" fill="#b8805c"/>
+    <ellipse cx="45" cy="62" rx="15" ry="19" fill="#c98e67"/>
+    <path d="M30 60 C30 40 60 40 60 60 C58 50 32 50 30 60Z" fill="#2b211c"/>
+    <path d="M33 70 C36 86 54 86 57 70 C54 80 36 80 33 70Z" fill="#3a2d26"/>
+    <circle cx="39.5" cy="62" r="1.8" fill="#222"/><circle cx="50.5" cy="62" r="1.8" fill="#222"/>
+  </symbol>
+</svg>
+
+<header class="band hero">
+  <div class="in">
+    <div>
+      <span class="tag">Skill para o Claude Code</span>
+      <h1>Variantes: um vídeo vira dez versões para teste</h1>
+      <p class="lead">Você entrega um criativo pronto, em arquivo .mp4 ou .mov ou por link do Google Drive. A skill devolve dez versões com ganchos, públicos e acabamentos diferentes, prontas para subir como anúncios separados e descobrir qual traz o menor custo por resultado.</p>
+      <p class="small">Tudo roda no seu computador. Ela nunca publica nem envia nada.</p>
+    </div>
+    <div class="strip" aria-label="Um vídeo original se abrindo em dez variantes">
+      <div class="src"><div class="mini" style="box-shadow:0 6px 0 #111"><svg><use href="#cena"/></svg><span>original</span></div></div>
+      <div>
+        <div class="ten" id="ten"></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<nav class="nav" aria-label="Seções"><div class="in">
+  <a href="#ideia">A ideia</a><a href="#niveis">Os 3 níveis</a><a href="#simulador">Simulador</a><a href="#prompt">Prompt único</a><a href="#uso">Como usar</a><a href="#plano">O plano</a><a href="#saida">O que sai</a><a href="#teste">Montar o teste</a><a href="#comandos">Comandos</a><a href="#duvidas">Dúvidas</a><a href="#instalar">Instalar</a>
+</div></nav>
+
+<section class="band" id="ideia"><div class="in two">
+  <div>
+    <h2>Por que dez versões do mesmo vídeo</h2>
+    <p>Em campanha de performance, o criativo é o que mais mexe no custo. Gravar dez vídeos dá trabalho. Mas os primeiros três segundos (o gancho), a frase que abre o vídeo e o público a quem ele fala podem mudar sem regravar nada.</p>
+    <p>A skill pega <b>um vídeo pronto</b>, troca essas peças e ainda aplica ajustes visuais e de áudio para que nenhuma versão fique igual à outra. Você sobe as dez, deixa a campanha rodar e fica com a que trouxer o menor CPA ou CPL.</p>
+  </div>
+  <div class="card">
+    <h3>O que ela faz, em uma frase por etapa</h3>
+    <ul>
+      <li><b>Pergunta</b> quais níveis de variação você quer, o destino, a quantidade e se o vídeo já tem texto.</li>
+      <li><b>Prepara</b> o vídeo em 1080×1920, acha o rosto e transcreve a fala.</li>
+      <li><b>Escreve</b> dez ganchos com ângulos diferentes a partir do que é dito no vídeo.</li>
+      <li><b>Renderiza</b> as dez versões sem repetir combinação, com áudio em −14 LUFS e sem metadados.</li>
+      <li><b>Confere</b> se nada cobre o rosto ou sai da área segura do anúncio.</li>
+      <li><b>Entrega</b> os vídeos, as capas, as legendas de post e um relatório.</li>
+    </ul>
+  </div>
+</div></section>
+
+<section class="band alt" id="niveis"><div class="in">
+  <h2>Os três níveis de variação</h2>
+  <p class="lead">Você escolhe no começo. Pode ser só um, dois ou os três. Se não disser, vai o nível 2. Quanto mais alto o nível, mais a versão se afasta do original.</p>
+  <div class="cards">
+    <div class="card"><span class="lv lv1">Nível 1 · leves</span>
+      <p class="small" style="margin-top:10px">Mudam o arquivo, não a mensagem. Quase invisíveis para quem assiste.</p>
+      <ul class="small"><li>Velocidade 1,02 a 1,06×</li><li>Zoom de 3 a 8%</li><li>Cor: brilho, contraste e saturação leves</li><li>Granulação e nitidez</li><li>25 quadros por segundo</li><li>Tom de voz ±1 a 1,5%</li><li>Equalização do áudio</li><li>Corte do silêncio inicial (até 0,4 s)</li></ul>
+    </div>
+    <div class="card"><span class="lv lv2">Nível 2 · médios</span>
+      <p class="small" style="margin-top:10px">Mudam a aparência de forma visível, sem mudar o que é dito.</p>
+      <ul class="small"><li>Espelhar a imagem (desligado se o vídeo tiver texto ou logo)</li><li>Moldura de 86 a 92% com fundo desfocado</li><li>Punch-in: zoom em cortes a cada 2,5 a 4 s</li><li>Filtro quente ou frio</li><li>Barra de progresso no topo</li></ul>
+    </div>
+    <div class="card"><span class="lv lv3">Nível 3 · fortes</span>
+      <p class="small" style="margin-top:10px">Mudam o que a pessoa lê e ouve primeiro. <b>É o nível que testa hipóteses de verdade.</b></p>
+      <ul class="small"><li>Gancho diferente na tela nos primeiros 3 s</li><li>Micro-legenda de público (“Para donos de casa”)</li><li>Abertura alternativa: o trecho mais forte da fala repetido no início</li><li>Versão curta: corta depois da oferta</li></ul>
+    </div>
+  </div>
+  <div class="warn"><b>O ponto mais importante do guia:</b> variantes só de nível 1 não são um teste de criativo. A Meta agrupa anúncios muito parecidos e os trata quase como um só. O que tende a baixar o custo é o nível 3. Os níveis 1 e 2 servem de acabamento para as versões não ficarem iguais.</div>
+</div></section>
+
+<section class="band" id="simulador"><div class="in">
+  <h2>Simulador: veja o que cada nível faz</h2>
+  <p>Escolha uma variante e ligue ou desligue os níveis. O celular mostra o efeito; a lista ao lado diz exatamente o que a skill aplicou. As variantes usam um exemplo fictício de energia solar.</p>
+  <div class="sim">
+    <div>
+      <div class="phone" id="ph">
+        <div class="bg"><svg><use href="#cena"/></svg></div>
+        <div class="layer" id="frame"><div class="flip" id="flip"><div class="zoom" id="zoom"><div class="punchw"><svg><use href="#cena"/></svg></div></div></div></div>
+        <div class="bar" id="bar" hidden></div>
+        <div class="hook" id="hook"></div>
+        <div class="ctx" id="ctx"></div>
+        <div class="safe"></div><div class="face"></div>
+        <div class="badges" id="badges"></div>
+      </div>
+      <label class="small" style="display:flex;gap:8px;align-items:center;justify-content:center;margin-top:12px;min-height:44px"><input type="checkbox" id="showsafe" style="width:20px;height:20px"> Mostrar área segura (vermelho) e rosto (azul)</label>
+    </div>
+    <div>
+      <div class="chips" id="chips" role="group" aria-label="Variantes"></div>
+      <div class="tog" role="group" aria-label="Níveis">
+        <label><input type="checkbox" id="n1" checked> <span class="lv lv1">Nível 1</span></label>
+        <label><input type="checkbox" id="n2" checked> <span class="lv lv2">Nível 2</span></label>
+        <label><input type="checkbox" id="n3" checked> <span class="lv lv3">Nível 3</span></label>
+      </div>
+      <h3 id="vt"></h3>
+      <ul class="list" id="det"></ul>
+      <p class="small mut" style="margin-top:12px">Velocidade, tom de voz, equalização e 25 fps não aparecem na imagem; ficam nas etiquetas na parte de baixo do celular.</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="band alt" id="prompt"><div class="in">
+  <h2>Prompt único: copie, troque os colchetes e mande</h2>
+  <p class="lead">Um prompt só, com tudo o que o Claude precisa. Troque cada <code>[colchete]</code> pelo seu dado (apague os colchetes). Com ele o Claude não faz perguntas: prepara, escreve o plano, renderiza e confere de uma vez.</p>
+  <div class="code"><pre><code>faz [quantidade] variações desse vídeo
+vídeo: [link do Google Drive ou caminho do arquivo]
+nível: [nível 1 / nível 2 / nível 3 / nível 1, 2 e 3]
+destino: [anúncio Meta / Reels orgânico]
+texto na imagem: [sim / não]
+oferta: [o que você vende]
+público: [para quem é]
+testar: [ganchos / públicos / aberturas]</code></pre><button class="copy">Copiar</button></div>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>Campo</th><th>O que pôr</th><th>Se você não disser</th></tr></thead>
+    <tbody>
+      <tr><td data-l="Campo"><code>[quantidade]</code></td><td data-l="O que pôr">5, 10, 15 ou 20</td><td data-l="Se não disser">10</td></tr>
+      <tr><td data-l="Campo"><code>[link]</code> / <code>[caminho]</code></td><td data-l="O que pôr">Link do arquivo no Drive (“Qualquer pessoa com o link”) ou o arquivo arrastado para o terminal</td><td data-l="Se não disser">Obrigatório: é o único campo que o Claude pergunta</td></tr>
+      <tr><td data-l="Campo"><code>[nível]</code></td><td data-l="O que pôr">Um, dois ou os três: <code>nível 1</code>, <code>nível 2</code>, <code>nível 3</code>, <code>nível 1, 2 e 3</code></td><td data-l="Se não disser"><span class="lv lv2">Nível 2</span> automático, o do meio</td></tr>
+      <tr><td data-l="Campo"><code>[destino]</code></td><td data-l="O que pôr"><code>anúncio Meta</code> ou <code>Reels orgânico</code></td><td data-l="Se não disser">Anúncio Meta</td></tr>
+      <tr><td data-l="Campo"><code>[texto na imagem]</code></td><td data-l="O que pôr"><code>sim</code> se já tem legenda, texto ou logo no vídeo</td><td data-l="Se não disser">O Claude olha um quadro do vídeo; na dúvida, trata como <code>sim</code> e não espelha</td></tr>
+      <tr><td data-l="Campo"><code>[oferta]</code> <code>[público]</code> <code>[testar]</code></td><td data-l="O que pôr">Só para o nível 3: o produto, para quem é e o que quer comparar</td><td data-l="Se não disser">Tira a oferta e o público da fala do vídeo e testa ganchos com ângulos diferentes</td></tr>
+    </tbody>
+  </table></div>
+  <div class="warn"><b>Não disse o nível?</b> O Claude usa o <b>nível 2</b> (médios: espelhar, moldura, punch-in, filtro, barra de progresso). As versões ficam bem diferentes entre si sem mudar o que a pessoa lê. Para testar gancho, público ou abertura, peça o nível 3.</div>
+
+  <div class="two" style="margin-top:20px">
+    <div>
+      <h3>Rodar tudo junto (os três níveis)</h3>
+      <div class="code"><pre><code>faz 10 variações desse vídeo
+vídeo: [link do Google Drive ou caminho do arquivo]
+nível: nível 1, 2 e 3
+destino: [anúncio Meta / Reels orgânico]
+texto na imagem: [sim / não]
+oferta: [o que você vende]
+público: [para quem é]
+testar: [ganchos / públicos / aberturas]</code></pre><button class="copy">Copiar</button></div>
+      <h3>Exemplo preenchido</h3>
+      <div class="code"><pre><code>faz 10 variações desse vídeo
+vídeo: https://drive.google.com/file/d/SEU_ID/view
+nível: nível 1, 2 e 3
+destino: anúncio Meta
+texto na imagem: não
+oferta: energia solar residencial, parcela menor que a conta de luz
+público: donos de casa com conta acima de R$ 300
+testar: ganchos</code></pre><button class="copy">Copiar</button></div>
+    </div>
+    <div>
+      <h3>Mínimo (nível 2 automático)</h3>
+      <div class="code"><pre><code>faz variações desse vídeo: [link ou caminho do arquivo]</code></pre><button class="copy">Copiar</button></div>
+      <p class="small">Sai com 10 variantes de nível 2, para anúncio Meta.</p>
+      <h3>Só um nível</h3>
+      <div class="code"><pre><code>faz [quantidade] variações desse vídeo em [nível 1]: [link]</code></pre><button class="copy">Copiar</button></div>
+      <h3>Só testar ganchos</h3>
+      <div class="code"><pre><code>faz [quantidade] variações em [nível 3] testando ganchos: [link]
+oferta: [o que você vende]
+público: [para quem é]</code></pre><button class="copy">Copiar</button></div>
+      <h3>Vários vídeos de uma vez</h3>
+      <div class="code"><pre><code>faz [quantidade] variações de cada vídeo
+vídeo: [link 1]
+vídeo: [link 2]
+nível: [nível 1 / nível 2 / nível 3 / nível 1, 2 e 3]</code></pre><button class="copy">Copiar</button></div>
+      <p class="small">Quer escolher pelas perguntas em vez do prompt? Escreva <code>me pergunta antes</code> no fim.</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" id="uso"><div class="in">
+  <h2>Como usar, passo a passo</h2>
+  <p class="lead">Você só fala com o Claude Code. A skill dispara sozinha quando você pede variações de um vídeo.</p>
+  <ol class="steps">
+    <li><div class="num">1</div><div>
+      <h3>Peça as variações</h3>
+      <p>Abra o Claude Code na pasta onde quer os arquivos e mande o vídeo de um destes jeitos:</p>
+      <div class="ask" style="margin-bottom:10px">
+        <div><b>Arquivo no computador</b>.mp4, .mov (até do iPhone), .m4v, .webm ou .mkv. Cole o caminho ou arraste o arquivo para o terminal.</div>
+        <div><b>Link do Google Drive</b>O link do arquivo, compartilhado como “Qualquer pessoa com o link”. Ele baixa sozinho.</div>
+      </div>
+      <div class="code"><pre><code>faz 10 variações desse vídeo para teste no Meta Ads: ~/Downloads/criativo-solar.mov</code></pre><button class="copy">Copiar</button></div>
+      <div class="code"><pre><code>faz variações desse criativo: https://drive.google.com/file/d/SEU_ID/view?usp=sharing</code></pre><button class="copy">Copiar</button></div>
+    </div></li>
+    <li><div class="num">2</div><div>
+      <h3>Perguntas só se faltar algo</h3>
+      <p>Se você usou o <a href="#prompt">prompt único</a>, ele vai direto. O que você não disse entra no padrão:</p>
+      <div class="ask">
+        <div><b>Nível?</b>Nível 2 automático (o do meio)</div>
+        <div><b>Destino?</b>Anúncio Meta</div>
+        <div><b>Quantas?</b>10</div>
+        <div><b>Tem texto na imagem?</b>Ele olha o vídeo; na dúvida, não espelha</div>
+      </div>
+      <p style="margin-top:10px">Com nível 3 e sem <b>oferta</b>, <b>público</b> ou <b>o que testar</b>, ele tira isso da fala e testa ganchos com ângulos diferentes. Prefere escolher tudo em perguntas de múltipla escolha? Escreva <code>me pergunta antes</code>.</p>
+    </div></li>
+    <li><div class="num">3</div><div>
+      <h3>Ele prepara o vídeo</h3>
+      <p>Se você mandou um link, baixa o vídeo primeiro, mostrando o progresso. Depois cria a pasta <code>variantes-&lt;nome&gt;/</code>, guarda o original intocado, converte para 1080×1920 em 30 fps (cortando para 9:16 centrado no rosto, se precisar), detecta onde está o rosto e transcreve a fala com o tempo de cada palavra. Leva de 1 a 3 minutos.</p>
+    </div></li>
+    <li><div class="num">4</div><div>
+      <h3>Ele escreve o plano</h3>
+      <p>Lendo a transcrição, monta o <code>plano.json</code>: um ângulo e um gancho por variante, as micro-legendas de público, as aberturas alternativas e o texto do anúncio de cada uma. Você recebe uma tabela curta para conferir. Quer trocar um gancho? É só dizer.</p>
+    </div></li>
+    <li><div class="num">5</div><div>
+      <h3>Ele renderiza e confere</h3>
+      <p>Sorteia os ajustes dos níveis 1 e 2 sem repetir combinação e renderiza (cerca de 1 minuto por variante). Depois olha a folha com todas as capas: texto legível, nada sobre o rosto, nada fora da área segura. Se o relatório trouxer aviso, ele encurta o texto e refaz só aquela variante.</p>
+    </div></li>
+    <li><div class="num">6</div><div>
+      <h3>Você recebe e sobe</h3>
+      <p>Os vídeos ficam em <code>variantes/</code>, as capas em <code>capas/</code>, o texto de cada anúncio em <code>relatorio/legendas-post.txt</code>. Você sobe no Gerenciador de Anúncios. A skill nunca publica.</p>
+    </div></li>
+  </ol>
+</div></section>
+
+<section class="band alt" id="plano"><div class="in two">
+  <div>
+    <h2>O plano: onde ficam as decisões</h2>
+    <p>Cada projeto tem um arquivo <code>entrada/plano.json</code>. O Claude escreve para você, mas vale saber o que tem nele para pedir mudanças.</p>
+    <div class="code"><pre><code>{
+  "niveis": [1, 2, 3],
+  "n": 10,
+  "perfil": "anuncio",
+  "texto_queimado": false,
+  "semente": 7,
+  "duracao_gancho": 3.0,
+  "cor_destaque": "#FFD400",
+  "variantes": [
+    {
+      "angulo": "pergunta",
+      "gancho": "Quanto você paga de *luz* por mês?",
+      "contexto": "Para donos de casa",
+      "legenda_post": "Texto do anúncio da V01"
+    },
+    {
+      "angulo": "número",
+      "gancho": "Conta de luz *até 90% menor*",
+      "abertura": [8.80, 14.10]
+    },
+    {
+      "angulo": "versão curta",
+      "gancho": "Sua conta de luz *pode zerar*?",
+      "fim": 18.70
+    }
+  ]
+}</code></pre><button class="copy">Copiar</button></div>
+    <p class="small mut">Exemplo fictício. Palavras entre <code>*asteriscos*</code> saem em destaque.</p>
+  </div>
+  <div class="scroll">
+    <table class="stack">
+      <thead><tr><th>Campo</th><th>O que faz</th></tr></thead>
+      <tbody>
+        <tr><td data-l="Campo"><code>niveis</code></td><td data-l="O que faz">Os níveis que você escolheu: 1, 2 e/ou 3.</td></tr>
+        <tr><td data-l="Campo"><code>n</code></td><td data-l="O que faz">Quantas variantes (padrão 10).</td></tr>
+        <tr><td data-l="Campo"><code>perfil</code></td><td data-l="O que faz"><code>anuncio</code> ou <code>reels</code>. Muda a área segura dos textos.</td></tr>
+        <tr><td data-l="Campo"><code>texto_queimado</code></td><td data-l="O que faz"><code>true</code> desliga o espelhamento, senão texto e logo ficariam invertidos.</td></tr>
+        <tr><td data-l="Campo"><code>semente</code></td><td data-l="O que faz">Troque o número para sortear outra combinação de ajustes 1 e 2.</td></tr>
+        <tr><td data-l="Campo"><code>duracao_gancho</code></td><td data-l="O que faz">Segundos que o gancho fica na tela (padrão 3).</td></tr>
+        <tr><td data-l="Campo"><code>cor_destaque</code></td><td data-l="O que faz">Cor das palavras em destaque e da barra de progresso.</td></tr>
+        <tr><td data-l="Campo"><code>gancho</code></td><td data-l="O que faz">Texto no início do vídeo. Até 8 palavras.</td></tr>
+        <tr><td data-l="Campo"><code>contexto</code></td><td data-l="O que faz">Micro-legenda visível de público, até 4 palavras. Fica o vídeo todo.</td></tr>
+        <tr><td data-l="Campo"><code>abertura</code></td><td data-l="O que faz">Início e fim, em segundos, de um trecho forte da fala que é repetido no começo.</td></tr>
+        <tr><td data-l="Campo"><code>fim</code></td><td data-l="O que faz">Corta o vídeo nesse segundo para fazer uma versão curta.</td></tr>
+        <tr><td data-l="Campo"><code>angulo</code></td><td data-l="O que faz">Rótulo do teste (dor, número, público…). Vai para o relatório.</td></tr>
+        <tr><td data-l="Campo"><code>legenda_post</code></td><td data-l="O que faz">Texto do anúncio dessa variante.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div></section>
+
+<section class="band" id="saida"><div class="in two">
+  <div>
+    <h2>O que você recebe</h2>
+    <div class="code"><pre class="tree"><code>variantes-solar/
+├── entrada/     original (intocado) + plano.json
+├── trabalho/    base, rosto, transcrição, sorteio salvo
+├── variantes/   variantes-solar-V01.mp4 … V10.mp4
+├── capas/       um quadro de cada, com o gancho
+└── relatorio/
+    ├── RELATORIO.md       o que mudou em cada uma
+    ├── plano.csv          para cruzar com a campanha
+    ├── legendas-post.txt  texto de cada anúncio
+    └── folha.jpg          as dez lado a lado</code></pre></div>
+    <p>Todo vídeo sai em 1080×1920, H.264 com áudio AAC, volume padronizado em −14 LUFS e <b>sem metadados</b>.</p>
+  </div>
+  <div>
+    <h3>Como ler a “distância ao original”</h3>
+    <p>O relatório dá uma nota de 0 a 64 para cada variante: compara cada quadro com o quadro mais parecido do original e pega a mediana.</p>
+    <div class="scale" aria-hidden="true"><div style="background:#e6e6e6;color:#111">0–4</div><div style="background:var(--l2);color:#111">5–10</div><div style="background:var(--y);color:#111">acima de 10</div></div>
+    <div class="ticks"><span>quase igual</span><span>parecido</span><span>diferente</span></div>
+    <p class="small mut" style="margin-top:10px">É um indicador aproximado feito pela skill, não o sistema da Meta. Só nível 1 costuma dar de 3 a 8; com nível 2 passa de 10.</p>
+    <h3 style="margin-top:20px">Avisos que podem aparecer</h3>
+    <ul>
+      <li><b>Gancho com fonte pequena</b>: sobrou pouco espaço fora do rosto. Peça um gancho mais curto.</li>
+      <li><b>Gancho passa da área segura</b>: a interface do anúncio pode cobrir. Mesmo remédio.</li>
+      <li><b>Micro-legenda não coube</b>: não foi aplicada nessa variante.</li>
+    </ul>
+    <p class="small">Vídeo gravado mais aberto, com espaço acima da cabeça ou abaixo do queixo, evita os três.</p>
+  </div>
+</div></section>
+
+<section class="band alt" id="teste"><div class="in two">
+  <div>
+    <h2>Como montar o teste na campanha</h2>
+    <ol>
+      <li><b>Uma variável por rodada.</b> Primeiro os ganchos. O vencedor vira a base da rodada seguinte, em que você testa públicos ou aberturas.</li>
+      <li><b>Estrutura simples.</b> Uma campanha de teste, um conjunto com público amplo e as dez variantes como anúncios separados. Ou use o Teste A/B da própria Meta.</li>
+      <li><b>Mesmo texto e mesmo destino</b> em todos, a não ser que o texto do anúncio faça parte do teste.</li>
+      <li><b>Deixe gastar antes de pausar.</b> Cerca de 1 a 2 vezes o CPA alvo por variante. Pausar cedo é escolher ruído.</li>
+      <li><b>Achou o vencedor?</b> Rode a skill de novo a partir dele.</li>
+    </ol>
+  </div>
+  <div>
+    <h3>Ordem de leitura das métricas</h3>
+    <div class="funnel">
+      <div>Taxa de gancho: reproduções de 3 s ÷ impressões</div>
+      <div style="margin-left:4%">Retenção: ThruPlay ÷ reproduções de 3 s</div>
+      <div style="margin-left:8%">CTR do link</div>
+      <div style="margin-left:12%">CPA ou CPL: é este que decide</div>
+    </div>
+    <h3 style="margin-top:24px">Ângulos de gancho que a skill usa</h3>
+    <p class="small">Pergunta · número · dor · público · curiosidade · contraintuitivo · objeção · resultado · alerta · erro comum · prova. Um ângulo por variante, sempre fiel ao que o vídeo e a oferta dizem.</p>
+  </div>
+</div></section>
+
+<section class="band" id="comandos"><div class="in two">
+  <div>
+    <h2>Comandos, se quiser rodar na mão</h2>
+    <p>O Claude roda tudo isso por você. Use direto só se quiser refazer algo sem conversar.</p>
+    <div class="code"><pre><code>S=~/.claude/skills/variantes
+
+# 1. prepara o projeto (arquivo ou link do Drive)
+python3 $S/scripts/preparar.py ~/Downloads/criativo.mp4 ./variantes-solar
+python3 $S/scripts/preparar.py "https://drive.google.com/file/d/SEU_ID/view" ./variantes-solar
+
+# 2. copia e edita o plano
+cp $S/referencia/plano-exemplo.json ./variantes-solar/entrada/plano.json
+
+# 3. vê o sorteio e renderiza
+python3 $S/scripts/gerar.py ./variantes-solar --so-plano
+python3 $S/scripts/gerar.py ./variantes-solar</code></pre><button class="copy">Copiar</button></div>
+  </div>
+  <div>
+    <h3>Ajustes rápidos</h3>
+    <div class="code"><pre><code># refaz só algumas variantes
+python3 $S/scripts/gerar.py ./variantes-solar --so V03,V07
+
+# sorteia outra combinação dos níveis 1 e 2
+python3 $S/scripts/gerar.py ./variantes-solar --replanejar</code></pre><button class="copy">Copiar</button></div>
+    <p class="small">O sorteio fica salvo em <code>trabalho/plano-final.json</code>. Se você mudar o <code>plano.json</code>, ele é refeito sozinho.</p>
+    <p class="small">Para mais qualidade (e mais tempo), adicione <code>"preset": "medium"</code> ao plano.</p>
+  </div>
+</div></section>
+
+<section class="band alt" id="duvidas"><div class="in">
+  <h2>Dúvidas comuns</h2>
+  <details><summary>Posso escolher só o nível 3?</summary><p>Pode. Aí cada versão muda só gancho, público, abertura ou duração, sem ajustes visuais. Funciona bem para teste, mas as versões ficam visualmente iguais fora do texto.</p></details>
+  <details><summary>Dá para colocar um texto escondido só para o algoritmo ler?</summary><p>Não, e a skill não faz isso. Texto minúsculo ou de baixo contraste provavelmente nem é lido, e esconder palavras para enganar a plataforma é tratado como manipulação. A micro-legenda é sempre visível.</p></details>
+  <details><summary>O rosto pode ficar coberto pelo texto?</summary><p>Não. A skill detecta o rosto e coloca textos acima da cabeça ou abaixo do queixo, levando em conta o zoom e a moldura de cada variante. Se o rosto estiver de perfil ou muito pequeno, a detecção pode falhar; por isso a folha de capas é sempre conferida.</p></details>
+  <details><summary>Posso usar com vídeo de outra pessoa?</summary><p>Só com conteúdo seu ou do seu cliente. Variar vídeo alheio para repostar é conteúdo não original e viola as regras das plataformas.</p></details>
+  <details><summary>Está muito lento. É normal?</summary><p>Num notebook de 4 núcleos, cerca de 1 minuto por variante de 20 a 30 segundos. O preparo leva de 1 a 3 minutos uma vez por vídeo. Peça para rodar em segundo plano e siga trabalhando.</p></details>
+  <details><summary>O link do Drive deu erro. E agora?</summary><p>Quase sempre é o compartilhamento. No Drive, clique no vídeo, depois em Compartilhar → Acesso geral → “Qualquer pessoa com o link” e mande o link de novo. Link de pasta não funciona: abra o vídeo dentro da pasta e copie o link dele. Se preferir não abrir o acesso, baixe o vídeo e mande o arquivo.</p></details>
+  <details><summary>Posso mandar vários vídeos de uma vez?</summary><p>Pode. Cada vídeo vira um projeto próprio, com sua pasta e suas variantes.</p></details>
+  <details><summary>E se não tiver transcrição?</summary><p>A transcrição usa o whisper da skill <code>reel</code>. Sem ela, a skill funciona, mas você precisa colar o texto da fala na conversa para o Claude escrever ganchos fiéis ao vídeo.</p></details>
+  <details><summary>Serve para Reels orgânico e Reels de teste do Instagram?</summary><p>Sim. Responda “Reels orgânico” na pergunta de destino: a área segura muda e nada fica na coluna de botões. Depois publique cada versão como Reel de teste pelo próprio Instagram.</p></details>
+</div></section>
+
+<section class="band" id="instalar"><div class="in two">
+  <div>
+    <h2>Instalação</h2>
+    <p>Precisa de <b>ffmpeg</b> com libx264, <b>Python 3.10+</b> e três pacotes Python. A transcrição é opcional.</p>
+    <div class="code"><pre><code>git clone &lt;url-do-repositorio&gt; ~/.claude/skills/variantes
+python3 -m pip install -r ~/.claude/skills/variantes/requirements.txt</code></pre><button class="copy">Copiar</button></div>
+    <p class="small">Para transcrever: <code>whisper-cli</code> com o modelo <code>ggml-large-v3-turbo.bin</code> em <code>~/.cache/whisper-cpp/</code> e a skill <code>reel</code> instalada.</p>
+  </div>
+  <div>
+    <h3>O que tem no repositório</h3>
+    <div class="scroll"><table class="stack">
+      <thead><tr><th>Arquivo</th><th>Para que serve</th></tr></thead>
+      <tbody>
+        <tr><td data-l="Arquivo"><code>SKILL.md</code></td><td data-l="Para que serve">As instruções que o Claude Code segue.</td></tr>
+        <tr><td data-l="Arquivo"><code>scripts/baixar.py</code></td><td data-l="Para que serve">Baixa o vídeo de um link do Google Drive.</td></tr>
+        <tr><td data-l="Arquivo"><code>scripts/preparar.py</code></td><td data-l="Para que serve">Base 9:16, rosto e transcrição.</td></tr>
+        <tr><td data-l="Arquivo"><code>scripts/gerar.py</code></td><td data-l="Para que serve">Sorteio, textos, render, áudio, capas e relatório.</td></tr>
+        <tr><td data-l="Arquivo"><code>scripts/comum.py</code></td><td data-l="Para que serve">Funções de vídeo, rosto, volume e comparação.</td></tr>
+        <tr><td data-l="Arquivo"><code>referencia/</code></td><td data-l="Para que serve">Plano de exemplo e guia de ganchos e teste.</td></tr>
+        <tr><td data-l="Arquivo"><code>assets/</code></td><td data-l="Para que serve">Fonte Plus Jakarta Sans e detector de rosto, com licenças.</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+</div></section>
+
+<footer class="band alt"><div class="in"><p class="small mut">Guia da skill <b>variantes</b> para o Claude Code. Os exemplos de ganchos e o vídeo do simulador são ilustrativos.</p></div></footer>
+
+<script>
+{
+const V=[
+ {a:"pergunta",g:"Quanto você paga de *luz* por mês?",c:"Para donos de casa",st:"branco",n1:{zoom:"zoom 1,08×",gran:"granulação",tom:"tom de voz −1%"},n2:{flip:"espelhado",punch:"punch-in 1,08× a cada 4 s"}},
+ {a:"número",g:"Conta de luz *até 90% menor*",c:"Energia solar residencial",st:"preto",ab:"abertura 8,8–14,1 s",n1:{fps:"25 fps",nit:"nitidez",vel:"velocidade 1,06×"},n2:{bar:"barra de progresso",quente:"filtro quente",mold:"moldura 88%"}},
+ {a:"dor",g:"Cansado da *bandeira vermelha*?",c:"",st:"amarelo",n1:{cor:"cor leve",eq:"EQ de áudio (médios)",tom:"tom de voz +1,5%"},n2:{mold:"moldura 88%",punch:"punch-in 1,12× a cada 3 s"}},
+ {a:"público",g:"Tem casa própria? *Assista isso*",c:"Para donos de casa",st:"contorno",n1:{eq:"EQ de áudio (agudos)",gran:"granulação",zoom:"zoom 1,08×"},n2:{bar:"barra de progresso",flip:"espelhado",quente:"filtro quente"}},
+ {a:"objeção",g:"Energia solar *não é cara*",c:"",st:"branco",n1:{cor:"cor leve",fps:"25 fps",vel:"velocidade 1,05×"},n2:{bar:"barra de progresso",flip:"espelhado"}},
+ {a:"curiosidade",g:"O que ninguém conta sobre *placas solares*",c:"",st:"preto",ab:"abertura 8,8–14,1 s",n1:{cor:"cor leve",fps:"25 fps",nit:"nitidez"},n2:{frio:"filtro frio",mold:"moldura 88%",punch:"punch-in 1,12× a cada 3,5 s"}},
+ {a:"contraintuitivo",g:"Pague a placa *com a economia*",c:"Para quem quer economizar",st:"amarelo",n1:{tom:"tom de voz +1,5%",vel:"velocidade 1,05×",zoom:"zoom 1,06×"},n2:{flip:"espelhado",mold:"moldura 92%"}},
+ {a:"versão curta",g:"Sua conta de luz *pode zerar*?",c:"",st:"contorno",fim:"corta em 18,7 s",n1:{eq:"EQ de áudio (graves)",gran:"granulação",nit:"nitidez"},n2:{bar:"barra de progresso",frio:"filtro frio",punch:"punch-in 1,12× a cada 3,5 s"}},
+ {a:"resultado",g:"Em 4 anos, *a placa se paga*",c:"Para empresas",st:"branco",n1:{fps:"25 fps",tom:"tom de voz +1%",zoom:"zoom 1,04×"},n2:{bar:"barra de progresso",mold:"moldura 86%"}},
+ {a:"alerta",g:"Antes de instalar placa solar, *veja isso*",c:"",st:"preto",n1:{cor:"cor leve",eq:"EQ de áudio (graves)",gran:"granulação"},n2:{flip:"espelhado",quente:"filtro quente",punch:"punch-in 1,1× a cada 4 s"}}
+];
+const HC={branco:"#fff",preto:"#111",amarelo:"#111",contorno:"#FFD400"};
+const esc=s=>s.replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+const rich=s=>esc(s).replace(/\*([^*]+)\*/g,"<em>$1</em>");
+const plain=s=>s.replace(/\*/g,"");
+document.getElementById("ten").innerHTML=V.map((v,i)=>`<div class="mini"><svg style="${v.n2.flip?"transform:scaleX(-1)":""}"><use href="#cena"/></svg><b style="background:${v.st==="amarelo"?"#FFD400":v.st==="preto"?"#111":v.st==="contorno"?"transparent;border:2px solid #fff":"#fff"}"></b>${v.c?"<i></i>":""}<span>V${String(i+1).padStart(2,"0")}</span></div>`).join("");
+const chips=document.getElementById("chips");
+chips.innerHTML=V.map((v,i)=>`<button class="chip" data-i="${i}" aria-pressed="${i===0}">V${String(i+1).padStart(2,"0")}</button>`).join("");
+let cur=0;
+const $=id=>document.getElementById(id);
+function render(){
+  const v=V[cur],L1=$("n1").checked,L2=$("n2").checked,L3=$("n3").checked;
+  const n1=L1?v.n1:{},n2=L2?v.n2:{};
+  const ph=$("ph");
+  ph.classList.toggle("mold",!!n2.mold);
+  ph.classList.toggle("punch",!!n2.punch);
+  ph.classList.toggle("grain",!!n1.gran);
+  $("frame").style.transform=n2.mold?`scale(${n2.mold.includes("86")?.86:n2.mold.includes("92")?.92:.88})`:"none";
+  $("frame").style.borderRadius=n2.mold?"10px":"0";
+  const f=[];
+  if(n1.cor)f.push("brightness(1.03) contrast(1.05) saturate(1.06)");
+  if(n2.quente)f.push("sepia(.22) saturate(1.1)");
+  if(n2.frio)f.push("hue-rotate(-12deg) saturate(.92) brightness(1.02)");
+  if(n1.nit)f.push("contrast(1.08)");
+  $("frame").style.filter=f.join(" ")||"none";
+  $("flip").style.transform=n2.flip?"scaleX(-1)":"none";
+  const z=n1.zoom?parseFloat(n1.zoom.replace("zoom ","").replace(",",".")):1;
+  $("zoom").style.transform=`scale(${z})`;
+  $("bar").hidden=!n2.bar;
+  $("hook").className="hook st-"+v.st;
+  $("hook").innerHTML=L3?`<span>${rich(v.g)}</span>`:"";
+  $("ctx").innerHTML=L3&&v.c?`<span>${esc(v.c)}</span>`:"";
+  const badges=[n1.vel,n1.tom,n1.eq,n1.fps].filter(Boolean);
+  if(L3&&v.ab)badges.push(v.ab);if(L3&&v.fim)badges.push(v.fim);
+  $("badges").innerHTML=badges.map(b=>`<span>${esc(b)}</span>`).join("");
+  $("vt").textContent=`V${String(cur+1).padStart(2,"0")} · ângulo: ${v.a}`;
+  const row=(lv,txt,on)=>`<li class="${on?"":"off"}"><span class="lv lv${lv}">${lv}</span><span>${txt}</span></li>`;
+  let h="";
+  h+=row(3,`Gancho “${esc(plain(v.g))}” (caixa ${v.st})`,L3);
+  if(v.c)h+=row(3,`Micro-legenda “${esc(v.c)}”`,L3);
+  if(v.ab)h+=row(3,`Abertura alternativa: ${esc(v.ab.replace("abertura ",""))}`,L3);
+  if(v.fim)h+=row(3,`Versão curta: ${esc(v.fim)}`,L3);
+  h+=Object.values(v.n2).map(t=>row(2,esc(t),L2)).join("");
+  h+=Object.values(v.n1).map(t=>row(1,esc(t),L1)).join("");
+  if(!L1&&!L2&&!L3)h=`<li><span class="lv" style="background:var(--line)">0</span><span>Nenhum nível ligado: a variante seria igual ao original.</span></li>`;
+  $("det").innerHTML=h;
+}
+chips.addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;cur=+b.dataset.i;chips.querySelectorAll(".chip").forEach(c=>c.setAttribute("aria-pressed",c===b));render()});
+["n1","n2","n3"].forEach(id=>$(id).addEventListener("change",render));
+$("showsafe").addEventListener("change",e=>$("ph").classList.toggle("showsafe",e.target.checked));
+document.addEventListener("keydown",e=>{if(e.target.closest&&e.target.closest("input,textarea"))return;if(!document.activeElement||!document.activeElement.classList.contains("chip"))return;if(e.key==="ArrowRight"||e.key==="ArrowLeft"){cur=(cur+(e.key==="ArrowRight"?1:V.length-1))%V.length;const b=chips.children[cur];chips.querySelectorAll(".chip").forEach(c=>c.setAttribute("aria-pressed",c===b));b.focus();render()}});
+document.querySelectorAll(".copy").forEach(b=>b.addEventListener("click",async()=>{const t=b.parentElement.querySelector("code").textContent;try{await navigator.clipboard.writeText(t);b.textContent="Copiado"}catch(err){const r=document.createRange();r.selectNodeContents(b.parentElement.querySelector("code"));const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent="Selecionado: Ctrl+C"}setTimeout(()=>b.textContent="Copiar",1800)}));
+render();
+}
+</script>
+</body>
+</html>
